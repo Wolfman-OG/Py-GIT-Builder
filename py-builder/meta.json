@@ -1,0 +1,13 @@
+{
+  "deb_depends": [
+    "libxcb-cursor0"
+  ],
+  "name": "Py Builder",
+  "exe_name": "Py-Builder",
+  "version": "0.1.0",
+  "publisher": "Py Builder",
+  "description": "Py Builder",
+  "app_type": "gui",
+  "icon": "assets/icon.png",
+  "split_libs": true
+}
