@@ -1,6 +1,6 @@
-# Py Builder
+# Py-GIT-Builder
 
-Py Builder turns a Python project folder into installers for Windows, macOS and Linux.
+Py-GIT-Builder turns a Python project folder into installers for Windows, macOS and Linux.
 Builds run on GitHub Actions, because the tools that make installers cannot build for
 another operating system from one machine.
 
