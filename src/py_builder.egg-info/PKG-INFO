@@ -1,0 +1,136 @@
+Metadata-Version: 2.4
+Name: py-builder
+Version: 0.1.0
+Summary: Turn a Python project folder into installers for Windows, macOS and Linux.
+License: MIT
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: PySide6>=6.6
+Requires-Dist: tomli-w>=1.0
+Requires-Dist: packaging>=23.0
+Requires-Dist: keyring>=24
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: PyYAML>=6; extra == "dev"
+Dynamic: license-file
+
+# Py Builder
+
+Py Builder turns a Python project folder into installers for Windows, macOS and Linux.
+Builds run on GitHub Actions, because the tools that make installers cannot build for
+another operating system from one machine.
+
+This is **Phase 3 of 5**. It reads a project, lets you review and save the build settings,
+and builds the app on this computer with PyInstaller (a Build screen with a live log, stage
+progress, cancel, and a short launch check), or on GitHub for Windows, macOS (Apple Silicon
+and Intel) and Linux at once. Installers (setup `.exe`, `.dmg`, `.deb`) come in Phase 4.
+
+### Building on GitHub
+
+1. Create a GitHub OAuth App (github.com/settings/developers, New OAuth App), tick
+   **Enable Device Flow**, and copy its Client ID. The Client ID is public; no secret is used.
+2. Click **Sign in to GitHub**, paste the Client ID, and approve the code it shows. The token
+   is kept in your operating system's keychain, never in a settings file.
+3. Pick the systems on the **Targets** screen and build. Py Builder makes one private
+   repository per project (`<name>-builds`), pushes the project (without secrets files, build
+   folders or virtual environments), starts the workflow, watches it and saves the results in
+   `dist/github/`.
+
+Private repositories use your GitHub plan's free minutes; macOS minutes count ten times.
+
+| Phase | What it adds | Status |
+| --- | --- | --- |
+| 1 | Scaffold, themed GUI, analyzer, review screen, saved profile | Done |
+| 2 | Generated PyInstaller config and a local build on the host OS | Done (tested on Linux only) |
+| 3 | GitHub login, repository push, generated workflow, four-target matrix | Done (not yet run against real GitHub) |
+| 4 | Windows, macOS and Linux installers with smoke tests | Next |
+| 5 | Optional code signing, documentation, release | Planned |
+
+## Requirements
+
+- Python 3.12 or newer. Any newer version is accepted without a code change.
+- Linux, Windows or macOS for running the app.
+
+## Install and run
+
+```bash
+cd py-builder
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+py-builder                         # opens the window
+py-builder /path/to/your/project   # opens the window and analyzes that folder
+```
+
+To try it right away, write the sample projects and point the app at one:
+
+```bash
+python tests/sample_projects.py ~/py-builder-samples
+py-builder ~/py-builder-samples/pyside_app
+```
+
+## What the analyzer does
+
+Pick a project folder (browse or drag and drop) and Py Builder reports:
+
+- **Entry point:** the file that starts the app. It ranks `main.py`, `__main__.py`, `app.py`
+  and files with an `if __name__ == "__main__"` block, and uses `pyproject.toml` script targets.
+  If two files look equally likely it asks you to choose.
+- **Dependencies:** read from `requirements.txt` (following `-r` includes), then
+  `pyproject.toml`. If neither lists any, it guesses from the imports and maps names such as
+  `cv2` to `opencv-python`. Guessed lists are marked so you check them.
+- **App type:** GUI, console or web, from the imports.
+- **Data files and icon:** assets the app reads at run time, with folders that hold no code
+  listed once as a folder.
+- **Hidden imports:** modules loaded by name. A literal `importlib.import_module("x")` is added
+  automatically. A computed name or a plugin scan is flagged with its file and line.
+- **Ignored:** virtual environments, `build/`, `dist/`, `.git`, caches and test files.
+
+Everything is editable on the Review screen. **Save settings** writes `packager.toml` into
+the project folder, and the next analysis loads it. **Reset to detected** restores the
+analyzer's values.
+
+You can also run the analyzer alone:
+
+```bash
+python -m py_builder.analyzer /path/to/project
+```
+
+## Themes
+
+Use the Theme box for Light, Dark or System. System follows the operating system and
+updates when it changes. The choice is remembered.
+
+## Python versions
+
+`src/py_builder/config/versions.py` sets the rules. Any `major.minor` from 3.12 up is
+accepted. When a new Python version ships, add it to `KNOWN_VERSIONS` so it shows in the
+suggestions; nothing else needs to change.
+
+## Tests
+
+```bash
+pytest
+```
+
+The tests cover the analyzer on ten sample projects, the config rules, and the GUI
+(run without a display) including theme switching and the analyze-then-review flow.
+
+## Project layout
+
+```text
+src/py_builder/
+  analyzer/    scan, entry point, dependencies, app type, data files, hidden imports
+  config/      project profile (packager.toml) and Python version rules
+  gui/         theme manager, main window, project page, review page
+  storage/     settings file (theme, recent folders)
+tests/
+  sample_projects.py   sample projects, also usable by hand
+```
+
+## Licence
+
+MIT. See `LICENSE`. Py Builder uses PySide6, which is available under the LGPL. If you
+distribute a build that bundles PySide6, include its licence notices.

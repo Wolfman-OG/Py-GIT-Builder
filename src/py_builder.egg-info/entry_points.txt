@@ -1,0 +1,2 @@
+[console_scripts]
+py-builder = py_builder.__main__:main

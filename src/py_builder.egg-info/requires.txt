@@ -1,0 +1,8 @@
+PySide6>=6.6
+tomli-w>=1.0
+packaging>=23.0
+keyring>=24
+
+[dev]
+pytest>=8
+PyYAML>=6

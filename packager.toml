@@ -1,0 +1,49 @@
+schema_version = 1
+
+[profile]
+name = "Py Builder"
+version = "0.1.0"
+publisher = "Py Builder"
+icon = "assets/icon.png"
+entry_point = "src/py_builder/__main__.py"
+python_version = "3.13"
+app_type = "gui"
+dependencies = [
+    "PySide6>=6.6",
+    "tomli-w>=1.0",
+    "packaging>=23.0",
+    "keyring>=24",
+    "Pillow>=10",
+    "PyNaCl>=1.5",
+]
+data_files = [
+    "src/py_builder/generators/assets",
+]
+split_libs = true
+hidden_imports = []
+extra_pip = []
+excludes = ["gi", "tkinter", "PySide6.QtNetwork", "PySide6.QtSvg", "PySide6.QtOpenGL"]
+exclude_files = [
+    "PySide6/Qt/translations/*",
+    "*libqgtk3*",
+    "libgtk-3*",
+    "libgdk-3*",
+    "libgdk_pixbuf*",
+    "libatk*",
+    "libatspi*",
+    "libcairo*",
+    "libpango*",
+    "libepoxy*",
+    "*libqtiff*",
+    "*libqwebp*",
+    "*libqicns*",
+    "*libqtga*",
+    "*libqwbmp*",
+    "*libqpdf*",
+]
+targets = [
+    "windows-x64",
+    "macos-arm64",
+    "macos-x64",
+    "linux-x64",
+]
