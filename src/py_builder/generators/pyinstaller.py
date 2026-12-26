@@ -359,10 +359,18 @@ CI_DIR = ".py-builder"
 CI_SPEC_NAMES = {"win32": "windows.spec", "darwin": "macos.spec", "linux": "linux.spec"}
 
 
+# System libraries Qt loads at run time. They are not inside the bundle, so the .deb declares them
+# and the build machine installs them for the launch check. Names are the same on Ubuntu 22.04 and 24.04.
+QT_SYSTEM_LIBS = (
+    "libegl1", "libgl1", "libxkbcommon-x11-0", "libxcb-cursor0", "libxcb-icccm4", "libxcb-keysyms1",
+    "libxcb-shape0", "libxcb-xinerama0", "libxcb-image0", "libxcb-render-util0", "libxcb-xkb1",
+)
+
+
 def deb_depends(profile: ProjectProfile) -> list[str]:
-    """System packages the app needs on Debian, Ubuntu and Mint. Qt 6.5+ needs libxcb-cursor0."""
+    """System packages the app needs on Debian, Ubuntu and Mint (Qt apps need the xcb and EGL libraries)."""
     names = [d.lower().replace("_", "-") for d in profile.dependencies]
-    return ["libxcb-cursor0"] if any(n.startswith(("pyside6", "pyqt6")) for n in names) else []
+    return list(QT_SYSTEM_LIBS) if any(n.startswith(("pyside6", "pyqt6")) for n in names) else []
 
 
 def installer_meta(profile: ProjectProfile) -> dict:

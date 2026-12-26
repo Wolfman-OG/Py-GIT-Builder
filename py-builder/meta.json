@@ -1,6 +1,16 @@
 {
   "deb_depends": [
-    "libxcb-cursor0"
+    "libegl1",
+    "libgl1",
+    "libxkbcommon-x11-0",
+    "libxcb-cursor0",
+    "libxcb-icccm4",
+    "libxcb-keysyms1",
+    "libxcb-shape0",
+    "libxcb-xinerama0",
+    "libxcb-image0",
+    "libxcb-render-util0",
+    "libxcb-xkb1"
   ],
   "name": "Py Builder",
   "exe_name": "Py-Builder",

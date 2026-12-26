@@ -12,10 +12,10 @@ import hashlib
 from dataclasses import dataclass
 
 from ..config import ProjectProfile
-from .pyinstaller import CI_DIR, CI_SPEC_NAMES, safe_name
+from .pyinstaller import CI_DIR, CI_SPEC_NAMES, QT_SYSTEM_LIBS, safe_name
 
 WORKFLOW_PATH = ".github/workflows/build.yml"
-TEMPLATE_VERSION = 4
+TEMPLATE_VERSION = 5
 
 
 @dataclass(frozen=True)
@@ -186,7 +186,7 @@ jobs:
 
       - name: Install a virtual display (Linux)
         if: runner.os == 'Linux' && inputs.smoke_test == 'true'
-        run: sudo apt-get update && sudo apt-get install -y xvfb
+        run: sudo apt-get update && sudo apt-get install -y xvfb {" ".join(QT_SYSTEM_LIBS)}
 
       - name: Check that the app starts
         if: inputs.smoke_test == 'true'
