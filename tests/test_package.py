@@ -88,7 +88,7 @@ def test_desktop_entry_depends_on_app_type():
 
 @slow
 @linux_only
-@pytest.mark.skipif(os.geteuid() != 0, reason="installs the package, so it needs root")
+@pytest.mark.skipif(not hasattr(os, "geteuid") or os.geteuid() != 0, reason="installs the package, so it needs root")
 def test_deb_installs_runs_and_uninstalls(tmp_path):
     app = fake_app(tmp_path)
     deb = pkg.build_deb(tmp_path, META, app, tmp_path / "out")
