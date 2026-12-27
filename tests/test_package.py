@@ -191,6 +191,7 @@ class TestSmoke:
 
 # ---- the script as it runs on a build machine ----------------------------------
 
+@pytest.mark.skipif(sys.platform == "win32", reason="relies on Unix file modes and shell scripts")
 def test_script_runs_standalone_from_a_repository_copy(tmp_path):
     repo = tmp_path / "repo"
     (repo / ".py-builder").mkdir(parents=True)

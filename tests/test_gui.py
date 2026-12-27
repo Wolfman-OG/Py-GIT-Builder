@@ -524,7 +524,7 @@ def test_signing_screen_saves_choices_and_keeps_passwords_out_of_settings(app, g
     page.linux_passphrase.setText("hunter2")
     assert page.linux_passphrase.echoMode().name == "Password"  # masked
     saved = repr(gh_window._settings.signing)
-    assert str(key) in saved and "hunter2" not in saved
+    assert repr(str(key))[1:-1] in saved and "hunter2" not in saved
     assert gh_window._signing_store.password("LINUX_GPG_PASSPHRASE") == "hunter2"
     # coming back to the project shows the saved choice
     page.set_store(gh_window._signing_store)

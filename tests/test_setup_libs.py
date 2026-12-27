@@ -1,4 +1,5 @@
 import hashlib
+import sys
 import importlib.util
 import json
 import tarfile
@@ -42,6 +43,7 @@ def split(tmp_path, monkeypatch):
     return package.split_libs(make_app(tmp_path), META, tmp_path / "out", tmp_path / "work")
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="relies on Unix file modes and shell scripts")
 def test_split_moves_qt_out_and_writes_instructions(tmp_path, monkeypatch):
     base, archive = split(tmp_path, monkeypatch)
     assert not (base / "_internal" / "PySide6").exists() and (base / "_internal" / "other" / "x.bin").exists()

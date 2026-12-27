@@ -1,4 +1,5 @@
 import io
+import sys
 import json
 import zipfile
 
@@ -150,6 +151,7 @@ def test_missing_repo_reads_as_none_and_errors_are_readable():
 
 # ---- source collection -----------------------------------------------------
 
+@pytest.mark.skipif(sys.platform == "win32", reason="relies on Unix file modes and shell scripts")
 def test_collect_sources_skips_junk_and_secrets(tmp_path):
     (tmp_path / "app.py").write_text("x")
     (tmp_path / "pkg").mkdir()
