@@ -27,6 +27,7 @@ from ..signing import PasswordStore, SigningStore
 from ..storage import Settings
 from .build_page import BuildPage
 from .github_dialog import GitHubSignInDialog
+from .help_dialog import HelpDialog
 from .project_page import ProjectPage
 from .review_page import ReviewPage
 from .signing_page import SigningPage
@@ -132,6 +133,10 @@ class MainWindow(QMainWindow):
         self.github_button = QPushButton("")
         self.github_button.clicked.connect(self._on_github_clicked)
         top.addWidget(self.github_button)
+        self.help_button = QPushButton("Help")
+        self.help_button.setShortcut("F1")
+        self.help_button.clicked.connect(self.show_help)
+        top.addWidget(self.help_button)
         theme_label = QLabel("Theme")
         set_property(theme_label, "muted", True)
         top.addWidget(theme_label)
@@ -207,6 +212,9 @@ class MainWindow(QMainWindow):
         dialog = GitHubSignInDialog(self._github, self)
         dialog.signedIn.connect(lambda _login: self._refresh_github())
         dialog.exec()
+
+    def show_help(self) -> None:
+        HelpDialog(self).exec()
 
     # ---- navigation ------------------------------------------------------
 

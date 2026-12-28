@@ -33,3 +33,4 @@ pythonpath = ["src"]
 
 [tool.setuptools.package-data]
 "py_builder.generators" = ["assets/*.py"]
+"py_builder.gui" = ["help/*.md", "help/images/*.png"]

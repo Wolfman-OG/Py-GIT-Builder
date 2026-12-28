@@ -18,6 +18,7 @@ dependencies = [
 ]
 data_files = [
     "src/py_builder/generators/assets",
+    "src/py_builder/gui/help",
 ]
 split_libs = true
 hidden_imports = []

@@ -597,3 +597,35 @@ def test_signing_screenshot(app, gh_window, sample, tmp_path, scheme):
     out = os.environ.get("PY_BUILDER_SHOTS", str(tmp_path))
     os.makedirs(out, exist_ok=True)
     assert gh_window.grab().save(os.path.join(out, f"signing-{scheme}.png"))
+
+
+# ---- help ----------------------------------------------------------------------
+
+def test_help_button_opens_the_guide_with_screenshots(app, window):
+    import re
+
+    from py_builder.gui.help_dialog import GUIDE, HELP_DIR, HelpDialog
+
+    assert window.help_button.text() == "Help"
+    dialog = HelpDialog(window)
+    text = dialog.browser.toPlainText()
+    assert "five steps" in text and "Building on GitHub" in text
+    images = re.findall(r"\]\((images/[^)]+)\)", GUIDE.read_text(encoding="utf-8"))
+    assert len(images) >= 6
+    for name in images:
+        assert (HELP_DIR / name).is_file(), name
+    assert (HELP_DIR / "images" / images[0].split("/")[1]).stat().st_size > 2000  # a real picture
+
+
+def test_in_app_guide_matches_the_repository_guide():
+    from pathlib import Path
+
+    from py_builder.gui.help_dialog import GUIDE, HELP_DIR
+
+    root = Path(__file__).resolve().parent.parent
+    repo = (root / "docs" / "USER_GUIDE.md").read_text(encoding="utf-8")
+    inside = GUIDE.read_text(encoding="utf-8")
+    assert inside == repo.replace("[SIGNING.md](../SIGNING.md)", "SIGNING.md in the Py Builder project on GitHub"), \
+        "run python scripts/make_help.py"
+    for png in (root / "docs" / "images").glob("*.png"):
+        assert (HELP_DIR / "images" / png.name).read_bytes() == png.read_bytes()
