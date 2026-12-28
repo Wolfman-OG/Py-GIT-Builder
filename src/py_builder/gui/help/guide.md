@@ -38,6 +38,12 @@ Press **Build** and watch the log. When it finishes, **Open folder** shows the i
 
 ![The Build screen: press Build and watch the log](images/05-build.png)
 
+## Light and dark mode
+
+Use the **Theme** drop-down at the top right to choose **System** (follows your computer's day or night setting), **Light** or **Dark**. Py Builder remembers your choice.
+
+![Py Builder in dark mode](images/07-dark.png)
+
 ## Building on GitHub
 
 Windows and macOS apps can only be built on those systems, so Py Builder uses GitHub Actions.

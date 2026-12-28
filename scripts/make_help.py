@@ -59,6 +59,12 @@ def main() -> int:
     for step, name in ((1, "02-review.png"), (2, "03-targets.png"), (3, "04-signing.png"), (4, "05-build.png")):
         window.go_to(step)
         shot(window, name)
+    from py_builder.gui.theme import ThemeMode
+
+    window.go_to(1)
+    window.theme_box.setCurrentIndex(window.theme_box.findData(ThemeMode.DARK.value))  # also applies it
+    shot(window, "07-dark.png")
+    window.theme_box.setCurrentIndex(window.theme_box.findData(ThemeMode.LIGHT.value))
     dialog = GitHubSignInDialog(window._github, window)
     dialog.show()
     shot(dialog, "06-github.png")
