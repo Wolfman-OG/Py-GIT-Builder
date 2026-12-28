@@ -128,6 +128,7 @@ distribute a build that bundles PySide6, include its licence notices.
 * **Windows and macOS:** build on GitHub from the Targets screen. Each system's result contains
   the installer and a zipped app folder. Apps are unsigned (macOS builds are ad-hoc signed);
   Windows shows a SmartScreen warning and macOS asks you to right-click and choose Open.
+* **Step-by-step guides:** [Windows](docs/BUILD_WINDOWS.md) and [macOS](docs/BUILD_MACOS.md) cover running the GitHub builds, installing the results and signing.
 * **Icons:** give a square PNG (512 x 512 or larger). It is converted to `.ico`, `.icns` and a
   Linux icon on the build machine. SVG is not converted yet.
 * **Launch check:** the built app is started for a few seconds before the installer is made. Turn

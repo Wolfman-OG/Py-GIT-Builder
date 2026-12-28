@@ -620,12 +620,12 @@ def test_help_button_opens_the_guide_with_screenshots(app, window):
 def test_in_app_guide_matches_the_repository_guide():
     from pathlib import Path
 
-    from py_builder.gui.help_dialog import GUIDE, HELP_DIR
+    from py_builder.gui.help_dialog import GUIDE, HELP_DIR, in_app_version
 
     root = Path(__file__).resolve().parent.parent
     repo = (root / "docs" / "USER_GUIDE.md").read_text(encoding="utf-8")
     inside = GUIDE.read_text(encoding="utf-8")
-    assert inside == repo.replace("[SIGNING.md](../SIGNING.md)", "SIGNING.md in the Py Builder project on GitHub"), \
-        "run python scripts/make_help.py"
+    assert inside == in_app_version(repo), "run python scripts/make_help.py"
+    assert "](BUILD_" not in inside and "](../" not in inside  # no links that go nowhere in the app
     for png in (root / "docs" / "images").glob("*.png"):
         assert (HELP_DIR / "images" / png.name).read_bytes() == png.read_bytes()

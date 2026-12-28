@@ -76,8 +76,9 @@ def main() -> int:
         shutil.rmtree(help_dir)
     (help_dir / "images").mkdir(parents=True)
     guide = (ROOT / "docs" / "USER_GUIDE.md").read_text(encoding="utf-8")
-    # The in-app copy cannot open files from the project, so name the guide instead of linking it.
-    guide = guide.replace("[SIGNING.md](../SIGNING.md)", "SIGNING.md in the Py Builder project on GitHub")
+    from py_builder.gui.help_dialog import in_app_version
+
+    guide = in_app_version(guide)
     (help_dir / "guide.md").write_text(guide, encoding="utf-8")
     for png in sorted(images.glob("*.png")):
         shutil.copyfile(png, help_dir / "images" / png.name)

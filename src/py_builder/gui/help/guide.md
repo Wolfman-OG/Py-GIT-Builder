@@ -57,6 +57,8 @@ Windows and macOS apps can only be built on those systems, so Py Builder uses Gi
 
 GitHub's free plan includes private-repository build minutes. macOS minutes count for more than Linux minutes, so a four-target build uses a noticeable share of them.
 
+Step-by-step guides for each system: Windows (docs/BUILD_WINDOWS.md in the project on GitHub) and macOS (docs/BUILD_MACOS.md in the project on GitHub).
+
 ## Outputs
 
 | System | Installer |

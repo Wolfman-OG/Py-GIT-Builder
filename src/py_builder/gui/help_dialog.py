@@ -12,6 +12,17 @@ HELP_DIR = Path(__file__).resolve().parent / "help"
 GUIDE = HELP_DIR / "guide.md"
 
 
+def in_app_version(repo_guide: str) -> str:
+    """The repository guide with links to other files turned into plain words.
+
+    The Help window cannot open files from the repository, so a link would go nowhere.
+    """
+    text = repo_guide.replace("[SIGNING.md](../SIGNING.md)", "SIGNING.md in the Py Builder project on GitHub")
+    for name, label in (("BUILD_WINDOWS.md", "Windows"), ("BUILD_MACOS.md", "macOS")):
+        text = text.replace(f"[{label}]({name})", f"{label} (docs/{name} in the project on GitHub)")
+    return text
+
+
 def guide_text() -> str:
     try:
         return GUIDE.read_text(encoding="utf-8")
